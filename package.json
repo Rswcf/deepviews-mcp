@@ -1,6 +1,6 @@
 {
   "name": "deepviews-mcp",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "mcpName": "io.github.Rswcf/deepviews",
   "description": "Free financial data MCP server — company analysis, DCF valuation, comparable companies, industry benchmarks, stock screening, and news sentiment. No API key required. Powered by SEC EDGAR + Polygon.io.",
   "license": "Apache-2.0",
@@ -47,8 +47,9 @@
     "@modelcontextprotocol/sdk": "^1.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.5.0",
-    "tsx": "^4.0.0"
+    "@types/node": "^18.19.130",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
   },
   "engines": {
     "node": ">=18.0.0"

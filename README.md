@@ -4,9 +4,7 @@
 
 # DeepViews MCP
 
-> **Financial correctness release 1.1.4**: the official release package includes NCI book-proxy inputs and common-equity applicability guards for ROE/D/E. The npm registry currently remains at1.1.3. Use the official GitHub release artifact below, then restart your MCP client:
->
-> `npx -y https://github.com/Rswcf/deepviews-mcp/releases/download/v1.1.4/deepviews-mcp-1.1.4.tgz`
+> **Upgrading from 1.1.4 or earlier:** 1.1.5 is on npm. If your client config points to the v1.1.4 `.tgz` file on GitHub, replace that URL with `deepviews-mcp@latest`, then restart your MCP client. Since 1.1.4, ROE and D/E show `N/A` when the common-equity base cannot be confirmed.
 
 
 **Free SEC-EDGAR fundamentals, DCF valuation and WACC for Claude, Cursor, VS Code and any MCP client. No API key.**
@@ -14,6 +12,7 @@
 [![npm](https://img.shields.io/npm/v/deepviews-mcp?color=f5a824&label=npm)](https://www.npmjs.com/package/deepviews-mcp)
 [![npm downloads](https://img.shields.io/npm/dm/deepviews-mcp?color=f5a824)](https://www.npmjs.com/package/deepviews-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.Rswcf%2Fdeepviews-0b0e13)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Rswcf/deepviews)
+[![Rswcf/deepviews-mcp MCP server](https://glama.ai/mcp/servers/Rswcf/deepviews-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Rswcf/deepviews-mcp)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/Rswcf/deepviews-mcp/blob/main/LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Rswcf/deepviews-mcp?style=social)](https://github.com/Rswcf/deepviews-mcp)
 

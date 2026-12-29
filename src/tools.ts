@@ -19,6 +19,9 @@ import {
 const BASE_URL =
   process.env.DEEPVIEWS_API_URL || "https://www.deepviews.dev";
 const REQUEST_TIMEOUT_MS = 15_000;
+// A sector screen reads every filing group and market cap in the sector, so it
+// normally takes 7-10 s. Stay below the 60 s default timeout of MCP clients.
+const SCREEN_TIMEOUT_MS = 45_000;
 const USER_AGENT = "DeepViews-MCP/1.0";
 
 // ---------------------------------------------------------------------------
@@ -27,10 +30,11 @@ const USER_AGENT = "DeepViews-MCP/1.0";
 
 async function callApi(
   path: string,
-  options?: { method?: string; body?: unknown }
+  options?: { method?: string; body?: unknown; timeoutMs?: number }
 ): Promise<unknown> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeoutMs = options?.timeoutMs ?? REQUEST_TIMEOUT_MS;
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const fetchOptions: RequestInit = {
@@ -51,6 +55,13 @@ async function callApi(
       throw new Error(`API error ${response.status}: ${text}`);
     }
     return await response.json();
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error(
+        `DeepViews did not answer within ${timeoutMs / 1000} seconds. Try again in a moment.`
+      );
+    }
+    throw error;
   } finally {
     clearTimeout(timeoutId);
   }
@@ -675,7 +686,9 @@ async function handleScreenStocks(args: Record<string, unknown>): Promise<string
     }
   }
 
-  const data = (await callApi(`/api/industry?${params.toString()}`)) as Record<
+  const data = (await callApi(`/api/industry?${params.toString()}`, {
+    timeoutMs: SCREEN_TIMEOUT_MS,
+  })) as Record<
     string,
     any
   >;
